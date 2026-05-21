@@ -1,0 +1,5 @@
+# Runtime dependencies for the hubbell package, scripts and tests.
+# For the full environment (incl. Jupyter) use environment.yml with conda.
+numpy>=2.4
+scipy>=1.17
+matplotlib>=3.10

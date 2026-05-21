@@ -1,0 +1,45 @@
+# ── Python ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ── Jupyter ──────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── LaTeX build artefacts (the .tex and .pdf are kept) ───
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# ── Generated raw data (figures in results/ are kept) ────
+results/*.npy
+results/*.npz
+results/*.csv
+
+# ── Conda / environments ─────────────────────────────────
+.conda/
+*.conda
+
+# ── OS ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editors / tooling ────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.claude/

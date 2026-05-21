@@ -1,0 +1,528 @@
+\documentclass[12pt,a4paper,twocolumn]{article}
+
+%---------------- PACKAGES ----------------%
+\usepackage[utf8]{inputenc}    % UTF-8 encoding
+\usepackage[T1]{fontenc}       % Better font encoding
+\usepackage{lmodern}           % Improved font
+\usepackage{geometry}          % Page margins
+\geometry{margin=2.5cm}
+
+\usepackage{amsmath, amssymb, amsthm} % Math and theorems
+\usepackage{graphicx}          % Images
+\usepackage{subcaption}        % For images grid
+\usepackage{hyperref}          % Links
+\usepackage{enumitem}          % Custom lists
+\usepackage{fancyhdr}          % Header/footer
+\usepackage{xcolor}            % Colors
+\usepackage{tcolorbox}         % Nice boxes for definitions/examples
+\usepackage{listings}          % For code cells
+%\usepackage{jlcode}            % For code cells in Julia (You must put the jlcode.sty file in the folder)
+
+\usepackage[numbers]{natbib} % For citations
+
+\usepackage{dblfloatfix}     % allow figure* at page bottom, fix float ordering
+
+%---------------- FLOAT PLACEMENT ----------------%
+% Relax the defaults so figures stay close to the text that references them
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setcounter{dbltopnumber}{3}
+
+%---------------- LISTING CODE CONFIG ----------------%
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=1pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\definecolor{jlbase}{rgb}{0.13,0.13,0.13}         % dark gray
+\definecolor{jlrule}{rgb}{0.64,0.64,0.64}         % medium gray
+\definecolor{jlfunctions}{rgb}{0.33,0.41,0.59}    % bluish gray
+\definecolor{jlop}{rgb}{0.6,0.4,0.8} % or any RGB values you prefer
+\definecolor{jlstrnum}{rgb}{0.44, 0.56, 0.65}    % for example, a soft blue-gray
+\definecolor{jlbuiltin}{rgb}{0.49, 0.22, 0.56}   % for example, a purple shade
+\definecolor{jlliteral}{rgb}{0.80,0.33,0.0}   % orange
+
+
+
+
+%---------------- HEADER/FOOTER ----------------%
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Hubbell Neutral Theory}
+\rhead{Diego Ismael García Tripiana}
+\cfoot{\thepage}
+
+%---------------- ENVIRONMENTS ----------------%
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{example}{Example}[section]
+
+% Colored boxes for emphasis
+
+\newtcolorbox{conceptbox}[1][]{colback=orange!10!white,
+colframe=orange!90!black, title=#1, fonttitle=\bfseries}
+
+\newtcolorbox{formulabox}[1][]{colback=green!5!white,
+colframe=green!50!black, title=#1, fonttitle=\bfseries}
+
+% Display (block) colored box:
+\newcommand{\coloredbox}[2][orange]{%
+  \par\medskip
+  \begingroup
+    \setlength{\fboxsep}{6pt}% padding inside the box
+    \makebox[\textwidth]{% <-- ensures centering
+      \fcolorbox{#1!80!black}{#1!10}{\(\displaystyle #2\)}%
+    }%
+  \endgroup
+  \par\medskip
+}
+
+% Inline colored box for short formulas:
+\newcommand{\icoloredbox}[2][orange]{%
+  \begingroup
+    \setlength{\fboxsep}{3pt}%
+    \fcolorbox{#1!80!black}{#1!10}{$#2$}%
+  \endgroup
+}
+
+%Fancy separator
+\newcommand{\fancyseparator}{\noindent\makebox[\linewidth]{\textasteriskcentered\ \textasteriskcentered\ \textasteriskcentered}}
+
+%---------------- TITLE ----------------%
+\title{Hubbell Neutral Theory}
+\author{Diego Ismael García Tripiana \\ dgt960@id.uib.eu}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+%---------------- CONTENT ----------------%
+
+\section{Introduction}
+
+Understanding the origin and maintenance of biodiversity is one of the central challenges in ecology. Hubbell Neutral Theory, 
+also known as the Unified Neutral Theory of Biodiversity and Biogeography,
+has been proposed by Stephen P. Hubbell in 2001 \cite{hubbell2001} as a framework to explain the patterns of biodiversity 
+and species abundance in ecological communities. The theory is based on the assumption that all individuals within a
+trophic level are ecologically equivalent, meaning that they have the same probabilities of birth, death, dispersal, and speciation. 
+This neutrality assumption allows for the development of mathematical models that can predict species abundance distributions and other
+community-level patterns without invoking niche differentiation or competitive interactions.
+This theory is commonly used as a null model in ecology; it doesn't necessarily reflect the true underlying processes in nature,
+but it provides a baseline against which to compare observed patterns of biodiversity.
+
+
+\section{Model}
+
+\subsection{Basic Model}
+
+In the Hubbell theory the local community has a fixed number of individuals $J$.
+When an individual dies, it is replaced by an individual of the same community, from a metacommunity or by a speciation event.
+We have two main assumptions:
+
+\begin{itemize}
+    \item Neutrality: all individuals are equivalent so changes in abundance come from stochastic events rather than deterministic fitness differences.
+    \item Zero sum dynamics: $J$ is a fixed value, if one individual dies, exactly one new individual enters.
+\end{itemize}
+
+The local community is the focal system we will simulate, it is named local because it belongs to a larger regional pool of species that we call the 
+metacommunity from which immigrants can arrive (right now we are not taking into account the speciation events).
+
+In the model we describe the local community by species abundances:
+
+$$N_1, N_2, \dots, N_S$$
+
+Where $N_i$ is the number of individuals of species $i$ and they satisfy the condition:
+
+$$\sum_{i=1}^{S} N_i = J$$
+
+With this neutral dynamics model the system evolves through random birth, death or replacement events under symmetry between species. 
+So species can become locally extinct just by chance, the immigration from the metacommunity prevents the local system from collapsing 
+too quickly into the dominance of one species.
+
+To perform the simulation, we will follow the next steps:
+
+\begin{enumerate}
+    \item Initialize the local community with a certain number of species and their abundances.
+    \item Choose one individual in the local community to die.
+    \item Replace it with a new individual. That replacement comes either from the local community with probability $1-m$ or from the metacommunity with probability $m$.
+    \item We repeat steps 2 and 3 for a large number of iterations to allow the system to reach a steady state.
+\end{enumerate}
+
+Where $m$ is the immigration probability. If the recruit comes from the local community you choose its species proportionally to the current local abundances. If it comes from the metacommunity,
+you choose its species according to the metacommunity species abundance distribution.
+
+
+Also we want to create a probability distribution to simulate the metacommunity, this distribution has to fulfill that there are many rare species, a smaller number of common species and a 
+few very abundant species. A distribution that has these requirements is the log series discrete distribution. 
+We could create this function from scratch but we will use scipy python library in this case. For further details about the log series distribution see: 
+\url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.logser.html}.
+
+\subsection{Speciation extension}
+
+We add here a point-mutation speciation mechanism. Here we include a new parameter $\nu$
+which is the probability that a new individual belongs to a brand-new species that is not 
+present in the metacommunity. In biological terms, this is like a mutation event that creates
+a new species.
+
+So at each step of the simulation, when we need to replace a dead individual, 
+we have three possible outcomes:
+
+\begin{itemize}
+  \item Speciation with probability $\nu$
+  \item Immigration from the metacommunity with probability $(1-\nu)m$
+  \item Replacement from the local community with probability $(1-\nu)(1-m)$
+\end{itemize}
+
+Here we should also take into account the parameter $\theta$, which is called the fundamental biodiversity number and it is defined as:
+
+\begin{equation}
+  \theta = 2 J \nu
+\end{equation}
+
+Which controls the local community SAD because it says how many new species are introduced per turnover (a turnover is just $J$ replacement events).
+So for high $\theta$ we have a lot of new species being introduced and the SAD will be more even, while for low $\theta$ we have fewer new species and
+the SAD will be more dominated by a few common species. This parameter is important as a summary to show the results of the model with speciation,
+it is more informative than just showing the results as a function of $\nu$ because it takes into account the size of the local community $J$.
+
+
+\subsection{Spatial structure extension}
+
+This addition of spatial structure is done by two main modifications to the basic model:
+\begin{itemize}
+    \item Dispersal limitation: Immigrants can arrive more often from nearby patches than from distant ones.
+    \item Local differentiation: Each patch can have its own local community with different species abundances.
+\end{itemize}
+
+In this case we simulate $n$ patches that for simplicity are arranged in a $1D$ chain with
+periodic boundary conditions (we can imagine this as a ring of patches).
+All of these patches share the same metacommunity and each have the same fixed size $J$.
+So here, we modify the replacement step with three possible outcomes:
+
+\begin{itemize}
+  \item Metacommunity replacement with probability $m$.
+  \item A random neighbouring patch replacement with probability $d$.
+  \item Local replacement with probability $1-m-d$.
+\end{itemize}
+
+Where $d$ is the dispersal probability, it controls how much the local communities are 
+connected to each other.  When $d=0$ we have no dispersal between patches and they evolve 
+independently, when $d$ is large we have a lot of dispersal and the local communities become
+more similar to each other.
+
+To characterize the spatial structure we compute the additive partitioning:
+
+\begin{equation}
+  \gamma = \alpha + \beta
+\end{equation}
+
+Where $\gamma$ is the Shannon diversity of the whole system, $\alpha$ 
+is the average Shannon diversity of the local patches and $\beta$
+shows how different the local communities are from each other.
+
+For example, with high dispersal we expect $\beta$ to be low because the local 
+communities are similar, while with low dispersal we expect $\beta$ to be high because 
+the local communities are different from each other.
+
+\section{Methodology}
+
+In this section we will describe the computational implementation of the Hubbell Neutral Theory. 
+We will use Python for the simulation, and we will analyze the results using the species abundance distribution (SAD) of the local community.
+In fact, we are using three types of plots to analyze the SAD:
+
+\begin{itemize}
+    \item The species richness through time, which is just the number of species we got.
+    \item The rank abundance is just a way of describing how common or rare the species are. It is computed by sorting the species from most abundant to least and giving them ranks. We plot abundance vs rank.
+    \item Preston Octaves binning, which is just a way of visualizing distributions when abundances span several orders of magnitude, which is the case in our model SAD. 
+    The idea is to group species into bins that each double the size of the previous one, this is like a log2 histogram but with a peculiarity, we add a boundary convention: a species whose abundance is exactly a power of $2$ is split equally between the two adjacent bins. For example, a species with abundance of $4$ individuals will contribute $0.5$ (half a species count) to the bin for abundances
+    $2-3$ and $0.5$ to the bin for abundances $4-7$.
+\end{itemize}
+
+Also, we will compute the Simpson and Shannon diversity indices to quantify the diversity of the local community and see how it changes with the parameters of the model. More precisely:
+
+\begin{itemize}
+    \item Simpson index: $D = 1 - \sum_{i=1}^{S} \left( \frac{N_i}{J} \right)^2$ is a measure of diversity that takes into account both richness and evenness. It ranges from 0 to 1, where higher values indicate greater diversity.
+    \item Shannon index: $H' = -\sum_{i=1}^{S} \left( \frac{N_i}{J} \right) \ln\left(\frac{N_i}{J}\right)$ is another measure of diversity that also considers both richness and evenness. It can take values from 0 to $\ln(S)$, where higher values indicate greater diversity.
+\end{itemize}
+
+After an implementation of the model at the basic level, we explore how it changes with the parameters and the initial conditions.
+We then extend the model in two directions: 
+(1) adding point-mutation speciation events and 
+(2) introducing spatial structure through a multi-patch landscape with dispersal between neighbouring patches.
+For each model variant we perform parameter sweeps and compare the resulting species abundance distributions and diversity metrics.
+
+
+\section{Results and Discussion}
+
+\subsection{Basic Model Implementation}
+
+Firstly we implement the basic model without speciation and without spatial structure. 
+We run the simulation for a single set of parameters ($J=10\,000$, $m=0.1$) and observe 
+how the species richness evolves through time (Figure~\ref{fig:richness_time}). 
+Starting from an initial state drawn from the metacommunity distribution, the local community relaxes toward an equilibrium.
+In the next simulations we will use a $t_\text{max}$ of $5\frac{J}{m}$, which is far enough to reach equilibrium in all the parameter combinations we will explore 
+and totally feasible to run in a reasonable time.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../results/richness_through_time.png}
+    \caption{Species richness through time for a single simulation run ($J=10\,000$, $m=0.1$, $t_\text{max}=500\,000$). The community starts initialised from the metacommunity distribution and relaxes toward a local equilibrium driven by the balance between immigration and ecological drift.}
+    \label{fig:richness_time}
+\end{figure}
+
+Figure~\ref{fig:rank_abundance_comparison} compares the rank-abundance curves at the initial state and at 
+equilibrium for the same simulation run. The initial state (blue) reflects the metacommunity log-series distribution,
+while the final state, which corresponds to the equilibrium of the local community (orange), shows the effect of the local
+drift, in which we have a steeper curve that indicates that the most rare species are more likely to go extinct and the most
+common species are more likely to dominate the community.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../results/rank_abundance_comparison.png}
+    \caption{Rank-abundance (Whittaker) curves at the initial state (circles) and at equilibrium (squares) for the same simulation run as Figure~\ref{fig:richness_time}. Relative abundance is shown on a logarithmic scale. The hollow curve at equilibrium — many rare species and very few abundant ones — is the characteristic signature of neutral drift.}
+    \label{fig:rank_abundance_comparison}
+\end{figure}
+
+Figure~\ref{fig:diversity_heatmaps} shows heatmaps of the three diversity metrics at equilibrium across the full parameter sweep. 
+We observe the same pattern in the three metrics. For the Shannon index there is a slower change across the parameter space, while for the Simpson index 
+there is a sharper transition. This is because for the Simpson case the most abundant species have a much stronger influence on the index so increasing
+$m$ has a stronger effect on the index because it allows more rare species to be rescued from extinction, 
+while for the Shannon index the effect is more gradual because it takes into account all species abundances.
+This behaviour can be seen more clearly in Figure~\ref{fig:diversity_vs_m}, where we plot the Shannon and 
+Simpson indices as a function of $m$ for each community size $J$. Here we can verify the sharper transition for 
+the Simpson index and the more gradual increase for the Shannon index.
+
+The main message that we can extract from here is that for low $J$ and low $m$ we have very low diversity and the system is totally dominated by the drift,
+while for high $J$ and high $m$ we have much higher diversity. Also we can observe in the $3$ indices that the effect of $m$ is stronger than the effect of $J$.
+
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.78\linewidth]{../results/diversity_heatmaps.png}
+    \caption{Heatmaps of Shannon diversity $H'$ (left), Simpson index $1-D$ (middle) and species richness $S$ (right) at equilibrium across the full parameter sweep ($J \in \{100, 200, 500, 1000, 2000\}$, $m \in \{0.01, 0.05, 0.1, 0.2, 0.3, 0.5\}$, $n_\text{reps}=5$). Each cell shows the mean over replicates.}
+    \label{fig:diversity_heatmaps}
+\end{figure*}
+
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../results/diversity_vs_m.png}
+    \caption{Shannon diversity $H'$ (left) and Simpson index $1-D$ (right) as a function of immigration probability $m$ for each community size $J$. Shaded bands show $\pm 1$ standard deviation across replicates.}
+    \label{fig:diversity_vs_m}
+\end{figure*}
+
+
+The behaviour of the final SAD across the parameter sweep is shown in Figure~\ref{fig:rad_vs_m}, 
+where we plot the rank-abundance curves for different values of $m$ at fixed community size $J=1000$.
+Here it is clear that for low $m$ we have a very steep curve, with a few dominant species and many rare species, 
+while for high $m$ the curve is much flatter, with more species having intermediate abundances. However,
+this change is more visible for the jump between $m=0.01$ and $m=0.05$, while for higher values of $m$ the 
+curve flattens but the change is less dramatic, even when we increase $m$ beyond $0.1$ the diversity metrics are still increasing, 
+the shape of the SAD does not change.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../results/rank_abundance_vs_m.png}
+    \caption{Rank-abundance curves for different immigration probabilities $m$ at fixed community size $J=1000$.}
+    \label{fig:rad_vs_m}
+\end{figure}
+
+\subsection{Model with speciation event}
+
+When adding the speciation mechanism to the model,
+we observe that the species richness $S$ increases clearly with the
+speciation rate $\nu$, while the Shannon diversity $H'$ responds much
+more weakly (Figure~\ref{fig:speciation_sweep}).
+For small speciation rates $\nu \leq 10^{-3}$ ($\theta = 2J\nu \leq 1$)
+both metrics stay close to their baseline values, because speciation
+events are too rare to compete with immigration as a source of new
+species and the community behaves essentially as in the basic model.
+
+Once $\nu$ exceeds $5\times 10^{-3}$ ($\theta \geq 5$) the richness increases
+steadily, while the Shannon diversity stays almost flat and only rises
+appreciably at the largest speciation rate. The reason is that the
+species created by point mutation enter the community as single
+individuals: they add directly to the species count $S$ but contribute
+very little to $H'$, which weights species by their relative abundance.
+Most of these singletons are lost to drift before they can become
+abundant, so speciation inflates the raw richness much faster than the
+evenness-weighted diversity.
+
+In ecological terms, only the high $\theta$ end of the sweep produces
+a genuinely more even community, while the low $\theta$ 
+(the more biologically relevant speciation rates) end is 
+still dominated by a few common species and many rare species.
+
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{../results/speciation_sweep.png}
+    \caption{Species richness $S$ (left) and Shannon diversity $H'$ (right) as a function of the speciation rate $\nu$ ($J=500$, $m=0.05$, $n_\text{reps}=5$). Shaded bands show $\pm 1$ standard deviation. The corresponding fundamental biodiversity number is $\theta = 2J\nu$, ranging from $0$ to $20$ across the sweep.}
+    \label{fig:speciation_sweep}
+\end{figure*}
+
+\subsection{Model with spatial structure}
+
+When adding spatial structure to the model,
+we observe that the per-patch Shannon diversity 
+increases with the dispersal probability 
+$d$ (see Figure \ref{fig:spatial_patches}).
+This is because higher dispersal allows immigrants 
+from neighbouring patches to rescue local populations
+from extinction, which increases local diversity.
+Also the curve becomes flatter for higher $d$, 
+indicating that the effect of dispersal saturates 
+as patches become more connected.
+
+At the highest dispersal rate $d=0.4$ the per-patch
+Shannon diversity is almost constant, indicating that the
+patches have become very similar to each other. For the
+intermediate values of $d$ the trend is to have 
+a noisier curve because the mixing between patches
+is not sufficient to erase the difference of local
+drift.
+
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.62\linewidth]{../results/spatial_diversity_patches.png}
+    \caption{Per-patch Shannon diversity across the 10-patch landscape for each dispersal probability $d$ ($J=200$, $m=0.05$).}
+    \label{fig:spatial_patches}
+\end{figure*}
+
+
+We can also look at the additive diversity partitioning
+$\gamma = \alpha + \beta$ as a function of $d$ (Figure~\ref{fig:alpha_beta_gamma}).
+Here $\gamma$, which is the total landscape diversity, stays almost constant. The
+real change is in $\alpha$, the within-patch component, and in $\beta$, the
+between-patch component. $\alpha$ goes from $2.45$ to $3.19$ and $\beta$ goes
+from $1.08$ to $0.37$, this is because the dispersal does not create or destroy
+diversity if you look at the total landscape, it just redistributes it between the patches.
+With low dispersal we have low $\alpha$ because the patches are more isolated and they
+are more likely to be dominated by a few species, but we have high $\beta$ because 
+the patches are different from each other. With high dispersal 
+we have high $\alpha$ because the patches are more connected and they can rescue each other 
+from extinction, but we have low $\beta$ because the patches become more similar to each other.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../results/spatial_alpha_beta_gamma.png}
+    \caption{Additive diversity partitioning $\gamma = \alpha + \beta$ as a function of dispersal probability $d$. $\alpha$ is the mean within-patch Shannon diversity, $\beta$ is the between-patch component, and $\gamma$ is the total pooled diversity.}
+    \label{fig:alpha_beta_gamma}
+\end{figure}
+
+\subsection{Model comparison}
+
+Comparing the three model variants (baseline, speciation, and spatial structure)
+we observe that the two extensions affect the community in different ways
+(Figure~\ref{fig:model_comparison_sad}).
+As we can observe, the baseline and speciation variants produce SADs of similar extent, 
+in the left plot both span six octaves. The flat tail of the right plot
+for the speciation model is due to the presence of many rare species that are 
+introduced by the speciation events.
+
+The spatial variant has a different behaviour here, the pooled community spans
+almost nine octaves and contains more species at every abundance class. This is 
+because the spatial structure allows for more species to coexist in the landscape,
+and when we pool the patches together we get a much richer community than 
+any of the local patches alone.
+
+When we look at the diversity metrics (Figure~\ref{fig:model_comparison_diversity})
+we see that consistently with the SAD, the spatial model has the highest Shannon 
+diversity value. In contrast, the speciation model is essentially indistinguishable 
+from the baseline model in terms of both Simpson and Shannon diversity.
+
+
+
+\begin{figure*}[tbp]
+    \centering
+    \includegraphics[width=0.78\linewidth]{../results/model_comparison_sad.png}
+    \caption{Species abundance distributions for the three model variants ($J=500$, $m=0.05$): Baseline immigration-only model, Speciation model ($\nu=5\times10^{-3}$, $\theta=5$), and Spatial model (5 patches with $d=0.1$, pooled). Left panel: Preston octave histogram. Right panel: rank-abundance (Whittaker) curves.}
+    \label{fig:model_comparison_sad}
+\end{figure*}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{../results/model_comparison_diversity.png}
+    \caption{Diversity metrics for the three model variants: Shannon diversity $H'$, Simpson index $1-D$, and species richness normalised by community size $S/J$.}
+    \label{fig:model_comparison_diversity}
+\end{figure}
+
+
+\section{Conclusion}
+
+In this report we have implemented and explored Hubbell's neutral theory of biodiversity.
+Starting from the basic model of a local community coupled to a metacommunity by
+immigration, we extended it in two independent directions: point-mutation
+speciation and spatial structure with dispersal between patches.
+For each variant we ran parameter sweeps and compared the resulting 
+species abundance distributions and diversity metrics.
+
+The basic model already reproduces the characteristic shape of real species abundance 
+distributions (this isa few common species and many rare ones).The equilibrium diversity is controlled 
+jointly by the community size $J$ and the immigration probability $m$, with $m$ having the
+stronger effect.
+
+Adding speciation showed that an internal source of new species raises the species 
+richness $S$, but this effect is much weaker in the Shannon index:
+species created by point mutation enter as single individuals and are quickly lost 
+to drift, so they inflate the raw count more than the effective diversity. 
+Only at high $\theta$, well above biologically realistic speciation rates, 
+does the community become genuinely more even.
+
+Adding spatial structure showed that dispersal does not change the total diversity 
+of the landscape but redistributes it: as the dispersal probability $d$ increases, 
+the within-patch component $\alpha$ grows and the between-patch component $\beta$ 
+decreases, while the total $\gamma$ stays almost constant. With little dispersal 
+the patches drift independently and differ strongly; with high dispersal they 
+homogenise.
+
+Comparing the three variants, the spatial model produced the broadest abundance 
+distribution and the highest Shannon diversity, while the speciation model, 
+at the rate tested, remained close to the baseline. Overall, the results 
+confirm that purely neutral processes are sufficient to generate realistic 
+biodiversity patterns, 
+which is why the neutral theory remains valuable as a null model even 
+though it does not capture the true ecological mechanisms.
+
+This work has limitations. 
+Natural extensions would be a two-dimensional landscape, a distance-dependent
+dispersal kernel, and adding small niche differences on top of the neutral 
+baseline to test when they become detectable.
+
+\begin{thebibliography}{9}
+
+\bibitem{hubbell2001}
+S.~P. Hubbell.
+\textit{The Unified Neutral Theory of Biodiversity and Biogeography}.
+Princeton University Press, 2001.
+
+\end{thebibliography}
+
+\end{document}
